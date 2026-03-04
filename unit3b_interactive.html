@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3B Sorry I'm late</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Source Sans 3', Arial, sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #f0efed;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 40px 60px;
+  background: #fff;
+  box-shadow: 0 2px 32px rgba(0,0,0,0.12);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.badge-yellow {
+  background: #f5c800;
+  color: #1a1a1a;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 3px 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+.lesson-title {
+  font-size: 42px;
+  font-weight: 900;
+  color: #1a1a1a;
+  line-height: 1.0;
+  letter-spacing: -0.5px;
+  margin: 6px 0 18px;
+}
+.objectives-box {
+  border: 2px solid #f5c800;
+  padding: 12px 18px;
+  background: #fffdf0;
+  display: inline-block;
+  margin-bottom: 28px;
+}
+.obj-title {
+  font-weight: 700;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 7px;
+}
+.objectives-box ul { list-style: disc; padding-left: 18px; }
+.objectives-box li { font-size: 13px; margin-bottom: 2px; }
+
+/* ── SECTION HEADER ── */
+.section-header {
+  font-weight: 900;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-bottom: 3px solid #1a1a1a;
+  padding-bottom: 5px;
+  margin: 30px 0 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.section-header .sub {
+  color: #b87a00;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+/* ── EXERCISE ── */
+.exercise { margin-bottom: 22px; }
+.ex-instruction {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.ex-num-badge {
+  background: #1a1a1a;
+  color: #fff;
+  font-weight: 700;
+  font-size: 11.5px;
+  min-width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ex-text { font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+
+/* ── TOGGLE ── */
+.toggle-wrap { margin-bottom: 10px; }
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 1.5px solid #ddb800;
+  color: #7a5c00;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.15s;
+  border-radius: 2px;
+  user-select: none;
+}
+.toggle-btn:hover { background: #fffbe6; }
+.toggle-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+  font-size: 9px;
+}
+.toggle-btn.open .toggle-arrow { transform: rotate(90deg); }
+.toggle-content {
+  display: none;
+  background: #fffdf0;
+  border-left: 3px solid #f5c800;
+  padding: 11px 16px;
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.toggle-content.visible { display: block; }
+.tc-label {
+  font-weight: 700;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9a6800;
+  margin-bottom: 4px;
+  margin-top: 10px;
+}
+.tc-label:first-child { margin-top: 0; }
+
+/* ── VOCAB BANK ── */
+.vocab-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  background: #f5f5f3;
+  border: 1px solid #ddd;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+/* ── FILL LIST ── */
+.fill-list { list-style: none; padding: 0; }
+.fill-list li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 9px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.li-n { font-weight: 700; min-width: 18px; flex-shrink: 0; }
+
+/* ── INPUTS ── */
+.ans-input {
+  border: none;
+  border-bottom: 2px solid #bbb;
+  outline: none;
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 1px 4px;
+  width: 130px;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ans-input.narrow { width: 100px; }
+.ans-input.wide { width: 160px; }
+.ans-input:focus { border-bottom-color: #f5a800; }
+.ans-input.correct  { border-bottom-color: #2a9d2a; background: #f0fff0; color: #1a6e1a; }
+.ans-input.incorrect { border-bottom-color: #c83030; background: #fff0f0; color: #b82020; }
+
+/* ── SELECT ── */
+.inline-select {
+  border: none;
+  border-bottom: 2px solid #bbb;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  outline: none;
+  padding: 1px 3px;
+  min-width: 40px;
+  transition: border-color 0.15s;
+}
+.inline-select:focus { border-bottom-color: #f5a800; }
+.inline-select.correct  { color: #1a6e1a; border-bottom-color: #2a9d2a; }
+.inline-select.incorrect { color: #b82020; border-bottom-color: #c83030; }
+
+/* ── DIALOGUE SAMPLE ── */
+.dialogue {
+  font-style: italic;
+  color: #555;
+  font-size: 13px;
+  margin: 8px 0 10px;
+  line-height: 1.7;
+  border-left: 3px solid #f5c800;
+  padding-left: 12px;
+}
+
+/* ── PLAIN LIST ── */
+.plain-list { list-style: none; padding: 0; }
+.plain-list li { display: flex; gap: 8px; margin-bottom: 5px; font-size: 13.5px; }
+.plain-list li .li-n { font-weight: 700; min-width: 18px; }
+
+/* ── RADIO LIST (Ex 4) ── */
+.radio-list { list-style: none; padding: 0; margin-top: 8px; }
+.radio-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  padding: 8px 12px;
+  border: 1.5px solid #e0e0de;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.radio-list li:hover { background: #fffdf0; border-color: #f5c800; }
+.radio-list li.selected { background: #fffbe6; border-color: #f5c800; }
+.radio-list li.correct-choice { background: #f0fff0; border-color: #2a9d2a; }
+.radio-list li.wrong-choice  { background: #fff0f0; border-color: #c83030; }
+.radio-key { font-weight: 700; min-width: 16px; }
+
+/* ── BLOG POST ── */
+.blog-hero {
+  background: linear-gradient(135deg, #1a1a1a 60%, #c83030 100%);
+  color: #fff;
+  padding: 28px 24px 20px;
+  margin: 16px 0;
+  position: relative;
+  overflow: hidden;
+}
+.blog-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255,255,255,0.03) 10px,
+    rgba(255,255,255,0.03) 20px
+  );
+}
+.blog-hero-title {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+  position: relative;
+}
+.blog-hero-title span { color: #f5c800; }
+.blog-hero-sub {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.8);
+  margin-top: 6px;
+  position: relative;
+}
+.blog-comments {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 8px;
+  position: relative;
+}
+
+.blog-body {
+  background: #fafaf8;
+  border: 1.5px solid #e0e0de;
+  padding: 20px 22px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #2a2a2a;
+}
+.blog-body p { margin-bottom: 12px; }
+.blog-body p:last-child { margin-bottom: 0; }
+
+/* blank in blog text */
+.blog-blank {
+  display: inline-block;
+  border-bottom: 2px solid #c83030;
+  min-width: 140px;
+  margin: 0 3px;
+  vertical-align: bottom;
+  font-size: 13px;
+}
+.blog-blank select {
+  border: none;
+  border-bottom: 2px solid #c83030;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  padding: 1px 3px;
+  min-width: 40px;
+}
+.blog-blank select.correct { color: #1a6e1a; border-bottom-color: #2a9d2a; }
+.blog-blank select.incorrect { color: #b82020; border-bottom-color: #c83030; }
+
+/* common excuses box */
+.excuses-box {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-size: 13px;
+}
+.excuses-box .eb-title {
+  font-weight: 900;
+  font-size: 13px;
+  color: #f5c800;
+  text-align: center;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.excuses-box ul { list-style: disc; padding-left: 20px; }
+.excuses-box li { margin-bottom: 5px; font-weight: 600; }
+
+/* numbered excuses */
+.excuse-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1.5px solid #e0e0de;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.excuse-num {
+  background: #c83030;
+  color: #fff;
+  font-weight: 900;
+  font-size: 12px;
+  min-width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+/* ── GRAMMAR BOX ── */
+.grammar-box {
+  border-left: 4px solid #f5c800;
+  background: #fffdf0;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.grammar-box .g-title {
+  font-weight: 900;
+  font-size: 12.5px;
+  color: #9a6800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.grammar-box p {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.grammar-box p strong { }
+.grammar-box p em { font-style: italic; color: #555; }
+
+/* ── EX 7 QUESTIONS ── */
+.q-list { list-style: none; padding: 0; }
+.q-list li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+}
+
+/* ── EX 8 PAIRS ── */
+.pair-block { margin-bottom: 16px; }
+.pair-hint {
+  font-size: 12px;
+  color: #888;
+  font-style: italic;
+  margin-bottom: 6px;
+}
+.pair-sentence {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  padding-left: 14px;
+}
+
+/* ── OPEN ANSWER ── */
+.open-answer-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 10px;
+  display: block;
+}
+.open-answer {
+  width: 100%;
+  min-height: 80px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 10px 14px;
+  border: 1.5px solid #ddd;
+  background: #fafaf8;
+  resize: vertical;
+  outline: none;
+  margin-top: 8px;
+  transition: border-color 0.15s;
+}
+.open-answer:focus { border-color: #f5a800; }
+
+/* ── CHECK BTN ── */
+.check-btn {
+  margin-top: 12px;
+  background: #f5c800;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 7px 20px;
+  cursor: pointer;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: background 0.15s;
+}
+.check-btn:hover { background: #ddb200; }
+.score-msg {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #555;
+}
+
+/* ── DISC LIST ── */
+.disc-list { padding-left: 22px; }
+.disc-list li { margin-bottom: 5px; font-size: 13.5px; }
+
+/* ── SPEAKING BULLETS ── */
+.speaking-bullets { list-style: none; padding: 0; }
+.speaking-bullets li {
+  padding: 8px 12px 8px 14px;
+  border-left: 3px solid #f5c800;
+  margin-bottom: 7px;
+  font-size: 13.5px;
+  background: #fffdf0;
+}
+
+/* ── GRAMMAR REF ── */
+.grammar-ref {
+  font-size: 12px;
+  color: #999;
+  border-left: 3px solid #ddd;
+  padding: 4px 10px;
+  margin-top: 12px;
+}
+
+/* ── SUBMIT ── */
+.submit-section {
+  margin-top: 40px;
+  border-top: 3px solid #1a1a1a;
+  padding-top: 24px;
+}
+.submit-title { font-weight: 900; font-size: 16px; margin-bottom: 8px; }
+.submit-desc { font-size: 13px; color: #555; margin-bottom: 14px; line-height: 1.5; }
+.submit-collect-btn {
+  background: #1a1a1a;
+  color: #f5c800;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 24px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 0.15s;
+}
+.submit-collect-btn:hover { background: #333; }
+.submit-output-wrap { margin-top: 16px; }
+.submit-textarea {
+  width: 100%;
+  min-height: 220px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 14px 16px;
+  border: 1.5px solid #ddd;
+  background: #fafaf8;
+  resize: vertical;
+  outline: none;
+}
+.submit-actions { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.copy-btn {
+  background: #f5c800;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 8px 20px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 0.15s;
+}
+.copy-btn:hover { background: #ddb200; }
+.copy-btn.copied { background: #2a9d2a; color: #fff; }
+.copy-confirm { font-size: 13px; color: #2a9d2a; font-weight: 600; }
+
+/* ── FOOTER ── */
+.page-footer {
+  margin-top: 40px;
+  padding-top: 10px;
+  border-top: 1px solid #e0e0de;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #bbb;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div><span class="badge-yellow">3B</span></div>
+  <div class="lesson-title">Sorry I'm late</div>
+  <div class="objectives-box">
+    <div class="obj-title">In this lesson, you:</div>
+    <ul>
+      <li>share travel experiences</li>
+      <li>practise how to explain about being late</li>
+      <li>read a blog post about being late</li>
+      <li>decide on the main purpose of a text</li>
+    </ul>
+  </div>
+
+  <!-- ═══ VOCABULARY ═══ -->
+  <div class="section-header">VOCABULARY <span class="sub">Being late</span></div>
+
+  <!-- EX 1 -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">1</div>
+      <div class="ex-text">Complete the sentences with these words.</div>
+    </div>
+    <div class="toggle-wrap">
+      <button class="toggle-btn" onclick="toggleHint(this)"><span class="toggle-arrow">▶</span> More</button>
+      <div class="toggle-content">
+        <div class="tc-label">🎯 Ауткам</div>
+        <p>Ти вивчиш готові фрази для пояснення форс-мажорів та запізнень, які часто трапляються в житті.</p>
+        <div class="tc-label">💡 Як підійти</div>
+        <p>Не поспішай відкривати словник. Використовуй контекст речення, щоб здогадатися про значення. Вчи слова як готові блоки (collocations) — звертай увагу на те, як слова поєднуються між собою.</p>
+      </div>
+    </div>
+    <div class="vocab-bank">
+      <span>broke down</span><span>connection</span><span>delayed</span>
+      <span>emergency</span><span>go off</span><span>notice</span>
+      <span>turning</span><span>wallet</span>
+    </div>
+    <ul class="fill-list" id="ex1-list">
+      <li><span class="li-n">1</span> My alarm didn't <input class="ans-input narrow" data-answer="go off" placeholder="________">, so I woke up late.</li>
+      <li><span class="li-n">2</span> The first train was late, so I missed my <input class="ans-input narrow" data-answer="connection" placeholder="________">.</li>
+      <li><span class="li-n">3</span> I lost my <input class="ans-input narrow" data-answer="wallet" placeholder="________"> and had to call my bank to cancel my cards.</li>
+      <li><span class="li-n">4</span> I had a family <input class="ans-input narrow" data-answer="emergency" placeholder="________">. My son fell over and cut his head.</li>
+      <li><span class="li-n">5</span> The bus <input class="ans-input narrow" data-answer="broke down" placeholder="________"> and I had to walk the rest of the way.</li>
+      <li><span class="li-n">6</span> I got lost – I think I took a wrong <input class="ans-input narrow" data-answer="turning" placeholder="________">.</li>
+      <li><span class="li-n">7</span> My train was <input class="ans-input narrow" data-answer="delayed" placeholder="________"> and I arrived half an hour late.</li>
+      <li><span class="li-n">8</span> The basketball was on TV and I didn't <input class="ans-input narrow" data-answer="notice" placeholder="________"> the time.</li>
+    </ul>
+    <button class="check-btn" onclick="checkFillList('ex1-list','ex1-score')">Check ✓</button>
+    <span class="score-msg" id="ex1-score"></span>
+  </div>
+
+  <!-- EX 2 -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">2</div>
+      <div class="ex-text">Work in pairs. Change one part of each sentence in Exercise 1 to describe different situations.</div>
+    </div>
+    <div class="toggle-wrap">
+      <button class="toggle-btn" onclick="toggleHint(this)"><span class="toggle-arrow">▶</span> More</button>
+      <div class="toggle-content">
+        <div class="tc-label">🎯 Ауткам</div>
+        <p>Ти персоналізуєш лексику і підготуєшся до рольових ігор на уроці.</p>
+        <div class="tc-label">💡 Як підійти</div>
+        <p>Згадай реальні ситуації зі свого життя, коли ти спізнювалася — через затори, зламаний будильник тощо. Напиши лише короткі нотатки, щоб на уроці говорити вільно, а не читати з аркуша.</p>
+      </div>
+    </div>
+    <div class="dialogue">My alarm didn't go off, so I missed my bus.</div>
+    <span class="open-answer-label">✏️ Your sentences:</span>
+    <textarea class="open-answer" id="ex2-notes" placeholder="1. My alarm didn't go off, so I...&#10;2. ...&#10;3. ..."></textarea>
+  </div>
+
+  <!-- EX 3 -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">3</div>
+      <div class="ex-text">Think of three or four reasons for being late. Then work in pairs. Have conversations using your ideas. Take turns to start and try to continue each conversation.</div>
+    </div>
+    <div class="toggle-wrap">
+      <button class="toggle-btn" onclick="toggleHint(this)"><span class="toggle-arrow">▶</span> More</button>
+      <div class="toggle-content">
+        <div class="tc-label">🎯 Ауткам</div>
+        <p>Ти персоналізуєш лексику і готуєшся до рольових діалогів — одного з головних форматів нашого уроку.</p>
+        <div class="tc-label">💡 Як підійти</div>
+        <p>Типові причини запізнень: missed bus, car broke down, train delayed, family emergency, forgot something and had to go back. Запиши свої варіанти нижче й підготуйся розказати про них природно.</p>
+      </div>
+    </div>
+    <div class="dialogue">
+      A: Sorry I'm late. My alarm didn't go off, so I missed my train.<br>
+      B: Don't worry. You're here now. So how did that happen?
+    </div>
+    <span class="open-answer-label">✏️ Your reasons for being late:</span>
+    <textarea class="open-answer" id="ex3-notes" placeholder="1. ...&#10;2. ...&#10;3. ...&#10;4. ..."></textarea>
+  </div>
+
+  <!-- ═══ READING ═══ -->
+  <div class="section-header">READING</div>
+
+  <!-- BLOG POST -->
+  <div class="blog-hero">
+    <div class="blog-hero-title"><span>EXCUSES,</span> EXCUSES:</div>
+    <div class="blog-hero-sub">does it matter why you're late for work?</div>
+    <div class="blog-comments">💬 22 comments</div>
+  </div>
+
+  <div class="blog-body">
+    <p>Getting to work on time is important. It shows your boss you're serious about what you do and that you follow company rules. However, from time to time everybody has a bad day, and everybody is late sometimes. <span class="blog-blank"><select data-answer="c" onchange="checkSelect(this)" id="blog1"><option value="">– 1 –</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></span></p>
+
+    <p>Now, most of the time, people use very common excuses.</p>
+
+    <div class="excuses-box">
+      <div class="eb-title">Here are <span style="color:#f5c800">five</span> that I hear all the time from our employees.</div>
+      <ul>
+        <li>I woke up late.</li>
+        <li>The traffic was terrible.</li>
+        <li>There was a problem on the bus or the underground – or a problem with my car.</li>
+        <li>There was a family emergency.</li>
+        <li>I lost my keys / travel card / bank card.</li>
+      </ul>
+    </div>
+
+    <p>It's hard to argue with any of these, especially if you only ever use them once – and in the end, of course, whether your boss believes your excuse or not also depends on who you are as a person, your general behaviour and your past record.</p>
+    <p>However, some excuses are so strange that they are much harder to believe. Here are five of the most unusual reasons for being late that we've ever heard. <span class="blog-blank"><select data-answer="e" onchange="checkSelect(this)" id="blog2"><option value="">– 2 –</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></span></p>
+
+    <div class="excuse-item">
+      <div class="excuse-num">1</div>
+      <div>I was driving along the motorway on my way to work, when a zebra ran across the road and stopped all the traffic.</div>
+    </div>
+    <div class="excuse-item">
+      <div class="excuse-num">2</div>
+      <div>When I woke up, my tooth was hurting so much that I decided to go to the dentist. The pain was so bad that I couldn't talk, so I didn't phone and let you know.</div>
+    </div>
+    <div class="excuse-item">
+      <div class="excuse-num">3</div>
+      <div>I drove to work as usual, but when I got to the car park it was raining, so I decided to wait in the car for a few minutes. Then I fell asleep and only woke up ten minutes ago.</div>
+    </div>
+    <div class="excuse-item">
+      <div class="excuse-num">4</div>
+      <div>I was getting ready to leave for work when suddenly my cat climbed out of the window. I live on the eighteenth floor and it was really hard to get her in again. She was very scared and it took almost an hour to calm her.</div>
+    </div>
+    <div class="excuse-item">
+      <div class="excuse-num">5</div>
+      <div>My son woke up early this morning and somehow found my car keys. While he was playing with them, he dropped them down the toilet. It took me ages to get them out again.</div>
+    </div>
+
+    <p>Whatever the reason you're late really is, it's always best to tell the truth. <span class="blog-blank"><select data-answer="f" onchange="checkSelect(this)" id="blog3"><option value="">– 3 –</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></span> It's also important to say you're sorry. This shows you understand that you know you've done wrong and that you want to change.</p>
+
+    <p>The fact is, for most employers, the reason you're late is less important than how often you're late. They understand there might be personal reasons you don't want to discuss. <span class="blog-blank"><select data-answer="a" onchange="checkSelect(this)" id="blog4"><option value="">– 4 –</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></span></p>
+
+    <p>If you are regularly late, perhaps it's because you don't really want to go to work. Instead of finding new excuses, maybe it's time to find a new job. <a href="#" style="color:#c83030">Click here</a> if you'd like us to help you make the right move. <span class="blog-blank"><select data-answer="d" onchange="checkSelect(this)" id="blog5"><option value="">– 5 –</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></span></p>
+  </div>
+
+  <!-- Sentences a-f -->
+  <div style="background:#f5f5f3;border:1px solid #ddd;padding:12px 16px;margin-top:10px;font-size:13px;">
+    <div style="font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;color:#888;">Sentences to insert (a–f) — one is extra:</div>
+    <div style="margin-bottom:5px;"><strong>a</strong> &nbsp;Their main worry is if it will happen again.</div>
+    <div style="margin-bottom:5px;"><strong>b</strong> &nbsp;There's no excuse not to!</div>
+    <div style="margin-bottom:5px;"><strong>c</strong> &nbsp;When you are, you'll need a good explanation.</div>
+    <div style="margin-bottom:5px;"><strong>d</strong> &nbsp;Your boss might not believe you.</div>
+    <div style="margin-bottom:5px;"><strong>e</strong> &nbsp;Warning: don't try these yourself!</div>
+    <div>                              <strong>f</strong> &nbsp;If you lie, people might stop trusting you.</div>
+  </div>
+
+  <!-- EX 4 -->
+  <div class="exercise" style="margin-top:20px;">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">4</div>
+      <div class="ex-text">Read the blog post above. What's the main purpose of the blog post?</div>
+    </div>
+    <div class="toggle-wrap">
+      <button class="toggle-btn" onclick="toggleHint(this)"><span class="toggle-arrow">▶</span> More</button>
+      <div class="toggle-content">
+        <div class="tc-label">🎯 Ауткам</div>
+        <p>Розвиток навички швидкого читання (skimming) для розуміння загального змісту тексту.</p>
+        <div class="tc-label">💡 Як підійти</div>
+        <p>Постав собі короткий ліміт часу. Не зупиняйся на незнайомих словах — читай швидко, звертаючи увагу на заголовок та загальний тон тексту. Яке відчуття від блогу — серйозний чи гумористичний?</p>
+      </div>
+    </div>
+    <ul class="radio-list" id="ex4-options">
+      <li onclick="selectOption(this,'a','d')"><span class="radio-key">a</span> To help you keep your boss happy</li>
+      <li onclick="selectOption(this,'b','d')"><span class="radio-key">b</span> To encourage you to be more honest</li>
+      <li onclick="selectOption(this,'c','d')"><span class="radio-key">c</span> To help you think of better excuses for being late</li>
+      <li onclick="selectOption(this,'d','d')"><span class="radio-key">d</span> To encourage you to visit a company website</li>
+      <li onclick="selectOption(this,'e','d')"><span class="radio-key">e</span> To make you laugh at crazy excuses for being late</li>
+    </ul>
+  </div>
+
+  <!-- EX 5 -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">5</div>
+      <div class="ex-text">Complete the blog post (1–5) with these sentences (a–f). There is one extra sentence. Use the dropdowns inside the text above.</div>
+    </div>
+    <div class="toggle-wrap">
+      <button class="toggle-btn" onclick="toggleHint(this)"><span class="toggle-arrow">▶</span> More</button>
+      <div class="toggle-content">
+        <div class="tc-label">🎯 Ауткам</div>
+        <p>Це типове завдання з міжнародних іспитів. Ти навчишся бачити логічні зв'язки в тексті та розуміти, як займенники замінюють іменники.</p>
+        <div class="tc-label">💡 Як підійти</div>
+        <p>Завжди читай речення <em>до</em> і <em>після</em> пропуску. Шукай логічні підказки: займенники (he, they, it), які посилаються на слова з попереднього речення, або синоніми.</p>
+      </div>
+    </div>
+    <p style="font-size:12.5px;color:#777;font-style:italic;">Answers: 1c &nbsp; 2e &nbsp; 3f &nbsp; 4a &nbsp; 5b &nbsp;— use dropdowns in the blog text above.</p>
+  </div>
+
+  <!-- EX 6 -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">6</div>
+      <div class="ex-text">What do you think is the best – and the worst – excuse in the blog post? Can you think of two more bad excuses?</div>
+    </div>
+    <div class="toggle-wrap">
+      <button class="toggle-btn" onclick="toggleHint(this)"><span class="toggle-arrow">▶</span> More</button>
+      <div class="toggle-content">
+        <div class="tc-label">🎯 Ауткам</div>
+        <p>Підготовка ідей для нашої дискусії на уроці. Ти практикуєш висловлення та аргументацію думки.</p>
+        <div class="tc-label">💡 Як підійти</div>
+        <p>Запиши свої думки нижче. Класичні погані відмовки: <em>The dog ate my shoes; I thought it was Sunday; I was kidnapped by pirates.</em> Чим смішніше — тим краще для нашого обговорення!</p>
+      </div>
+    </div>
+    <span class="open-answer-label">✏️ Your ideas:</span>
+    <textarea class="open-answer" id="ex6-notes" placeholder="Best excuse: ...&#10;Worst excuse: ...&#10;My two bad excuses: 1) ...  2) ..."></textarea>
+  </div>
+
+  <!-- ═══ GRAMMAR ═══ -->
+  <div class="section-header">GRAMMAR</div>
+
+  <div class="grammar-box">
+    <div class="g-title">Past simple and past continuous</div>
+    <p>When we tell stories, we show how actions relate to each other using the past continuous and the past simple.</p>
+    <p>When I <strong>got</strong> to the car park it <strong>was raining</strong>.</p>
+    <p>I <strong>was getting</strong> ready to leave for work when suddenly my cat <strong>climbed</strong> out of the window.</p>
+    <p>What <strong>were</strong> you <strong>doing</strong> when I <strong>called</strong> you?</p>
+  </div>
+
+  <!-- EX 7 -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">7</div>
+      <div class="ex-text">Look at the examples in the Grammar box. Answer the questions.</div>
+    </div>
+    <div class="toggle-wrap">
+      <button class="toggle-btn" onclick="toggleHint(this)"><span class="toggle-arrow">▶</span> More</button>
+      <div class="toggle-content">
+        <div class="tc-label">🎯 Ауткам</div>
+        <p>Ти зрозумієш логіку того, як два минулі часи взаємодіють під час розповіді історій.</p>
+        <div class="tc-label">💡 Як підійти</div>
+        <p>Намалюй для себе часову шкалу (timeline). Past Continuous — це фонова, тривала дія (хвиляста лінія ≈≈≈: "я йшла вулицею..."), а Past Simple — це коротка дія, яка її перервала (хрестик ✕: "...коли раптом побачила аварію").</p>
+      </div>
+    </div>
+    <ul class="q-list" id="ex7-list">
+      <li><span class="li-n">1</span> Which verbs are in the past simple?
+        <input class="ans-input wide" data-answer="got, climbed, called" placeholder="________">
+      </li>
+      <li><span class="li-n">2</span> Which verbs are in the past continuous? How are they formed?
+        <input class="ans-input wide" data-answer="was raining, was getting, were doing" placeholder="________">
+      </li>
+      <li><span class="li-n">3</span> In each sentence, which action started first? PS or PC?
+        <select class="inline-select" data-answer="PC" onchange="checkSelect(this)">
+          <option value="">–</option><option>PS</option><option>PC</option>
+        </select>
+      </li>
+      <li><span class="li-n">4</span> In each sentence, which action is completed? PS or PC?
+        <select class="inline-select" data-answer="PS" onchange="checkSelect(this)">
+          <option value="">–</option><option>PS</option><option>PC</option>
+        </select>
+      </li>
+    </ul>
+    <button class="check-btn" onclick="checkFillList('ex7-list','ex7-score')">Check ✓</button>
+    <span class="score-msg" id="ex7-score"></span>
+  </div>
+
+  <!-- EX 8 -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">8</div>
+      <div class="ex-text">Complete the sentences with the past simple or past continuous form of the verbs in brackets.</div>
+    </div>
+    <div class="toggle-wrap">
+      <button class="toggle-btn" onclick="toggleHint(this)"><span class="toggle-arrow">▶</span> More</button>
+      <div class="toggle-content">
+        <div class="tc-label">🎯 Ауткам</div>
+        <p>Тренування точності (accuracy) у використанні минулих часів.</p>
+        <div class="tc-label">💡 Як підійти</div>
+        <p>Під час виконання завжди запитуй себе: <em>"Це був фон/процес (Continuous) чи завершена дія/факт (Simple)?"</em> Звертай увагу на маркери: <em>when, while, suddenly</em>.</p>
+      </div>
+    </div>
+    <ul class="fill-list" id="ex8-list">
+      <li>
+        <span class="li-n">1</span>
+        I <input class="ans-input narrow" data-answer="was driving" placeholder="________"> and I
+        <input class="ans-input narrow" data-answer="saw" placeholder="________"> a baby duck in the road, so I
+        <input class="ans-input narrow" data-answer="stopped" placeholder="________"> to help it cross.
+        <span style="font-size:11.5px;color:#999;font-style:italic;">(drive / see / stop)</span>
+      </li>
+      <li>
+        <span class="li-n">2</span>
+        My dog <input class="ans-input narrow" data-answer="broke" placeholder="________"> my phone when I
+        <input class="ans-input narrow" data-answer="was sleeping" placeholder="________">, so my alarm
+        <input class="ans-input narrow" data-answer="didn't go off" placeholder="________">.
+        <span style="font-size:11.5px;color:#999;font-style:italic;">(break / sleep / not go off)</span>
+      </li>
+      <li>
+        <span class="li-n">3</span>
+        They stopped her while she <input class="ans-input narrow" data-answer="was going" placeholder="________"> through security and
+        <input class="ans-input wide" data-answer="searched" placeholder="________"> all her bags, so she missed her flight.
+        <span style="font-size:11.5px;color:#999;font-style:italic;">(go / search)</span>
+      </li>
+      <li>
+        <span class="li-n">4</span>
+        It <input class="ans-input narrow" data-answer="started" placeholder="________"> raining when we
+        <input class="ans-input narrow" data-answer="were walking" placeholder="________"> to work and it
+        <input class="ans-input narrow" data-answer="didn't stop" placeholder="________"> for ages. We both got really wet.
+        <span style="font-size:11.5px;color:#999;font-style:italic;">(start / walk / not stop)</span>
+      </li>
+      <li>
+        <span class="li-n">5a</span>
+        It was so stupid. I <input class="ans-input narrow" data-answer="wasn't looking" placeholder="________"> where I was going and I
+        <input class="ans-input narrow" data-answer="walked" placeholder="________"> into a lamppost.
+        <span style="font-size:11.5px;color:#999;font-style:italic;">(not look / walk)</span>
+      </li>
+      <li>
+        <span class="li-n">5b</span>
+        Oh no! <input class="ans-input wide" data-answer="Was anyone watching" placeholder="________">?
+        <span style="font-size:11.5px;color:#999;font-style:italic;">(anyone watch)</span>
+      </li>
+    </ul>
+    <button class="check-btn" onclick="checkFillList('ex8-list','ex8-score')">Check ✓</button>
+    <span class="score-msg" id="ex8-score"></span>
+  </div>
+
+  <!-- EX 9 -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">9</div>
+      <div class="ex-text">Work in pairs. Take turns to complete the sentences. How many different ideas can you think of?</div>
+    </div>
+    <div class="toggle-wrap">
+      <button class="toggle-btn" onclick="toggleHint(this)"><span class="toggle-arrow">▶</span> More</button>
+      <div class="toggle-content">
+        <div class="tc-label">🎯 Ауткам</div>
+        <p>Переведення граматики в активне мовлення — ти вільно використовуєш минулі часи у власних реченнях.</p>
+        <div class="tc-label">💡 Як підійти</div>
+        <p>Обери ситуацію і запиши кілька варіантів продовження. На уроці ми будемо порівнювати ідеї — чим оригінальніше, тим цікавіше! Приклади: <em>I broke down / I crashed into a tree / I was driving when I saw a man riding a horse.</em></p>
+      </div>
+    </div>
+    <ul class="plain-list" style="margin-bottom:10px">
+      <li><span class="li-n">1</span> I was driving to work yesterday when …</li>
+      <li><span class="li-n">2</span> My phone wasn't working, so …</li>
+      <li><span class="li-n">3</span> When I woke up, … so I decided to …</li>
+      <li><span class="li-n">4</span> When I got to the station, … so …</li>
+    </ul>
+    <span class="open-answer-label">✏️ Your sentences:</span>
+    <textarea class="open-answer" id="ex9-notes" placeholder="1. I was driving to work yesterday when ...&#10;2. My phone wasn't working, so ...&#10;3. When I woke up, ... so I decided to ...&#10;4. When I got to the station, ... so ..."></textarea>
+    <div class="grammar-ref">See Grammar reference 3B.</div>
+  </div>
+
+  <!-- ═══ SPEAKING ═══ -->
+  <div class="section-header">SPEAKING</div>
+
+  <!-- EX 10 -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">10</div>
+      <div class="ex-text">Choose two of these situations. Spend a few minutes thinking about what you will say. Then work in groups. Share your stories.</div>
+    </div>
+    <div class="toggle-wrap">
+      <button class="toggle-btn" onclick="toggleHint(this)"><span class="toggle-arrow">▶</span> More</button>
+      <div class="toggle-content">
+        <div class="tc-label">🎯 Ауткам</div>
+        <p>Це головний результат усього уроку! Ти вільно використаєш нову лексику та граматику (минулі часи) у спонтанній розмові.</p>
+        <div class="tc-label">💡 Як підійти</div>
+        <p>Обери ситуацію і запиши для себе лише ключові слова за планом: Коли це було? Де? З ким? Що сталося? Що ти зробила в кінці? На уроці ти розповідатимеш цю історію, а ми будемо ставити уточнюючі запитання.</p>
+      </div>
+    </div>
+    <ul class="speaking-bullets">
+      <li>A time you were late for work or class</li>
+      <li>A time you were late to meet someone</li>
+      <li>A time someone was late to meet you</li>
+      <li>A time something strange happened during a journey</li>
+    </ul>
+    <span class="open-answer-label">✏️ Your key notes (choose 2 situations):</span>
+    <textarea class="open-answer" id="ex10-notes" placeholder="Situation 1: When? Where? Who? What happened? How did it end?&#10;&#10;Situation 2: When? Where? Who? What happened? How did it end?"></textarea>
+  </div>
+
+  <!-- ═══ SUBMIT ═══ -->
+  <div class="submit-section">
+    <div class="submit-title">📤 Send your answers to your teacher</div>
+    <p class="submit-desc">Click <strong>Collect answers</strong> — check the text — then click <strong>Copy</strong> and send it to me in Telegram.</p>
+    <button class="submit-collect-btn" onclick="collectAnswers()">Collect answers</button>
+    <div class="submit-output-wrap" id="submit-wrap" style="display:none">
+      <textarea class="submit-textarea" id="submit-textarea" readonly></textarea>
+      <div class="submit-actions">
+        <button class="copy-btn" id="copy-btn" onclick="copyAnswers()">📋 Copy</button>
+        <span class="copy-confirm" id="copy-confirm"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Unit 3 Getting there</span>
+    <span>30–31</span>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+// ── TOGGLE ──
+function toggleHint(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('visible');
+}
+
+// ── NORMALIZE ──
+function normalize(s) {
+  return s.trim().toLowerCase()
+    .replace(/[\u2018\u2019\u02bc']/g, "'")
+    .replace(/\s+/g, ' ');
+}
+
+// ── ALTERNATES ──
+function getAlts(ans) {
+  const map = {
+    "go off":         ["go off"],
+    "connection":     ["connection"],
+    "wallet":         ["wallet"],
+    "emergency":      ["emergency"],
+    "broke down":     ["broke down"],
+    "turning":        ["turning"],
+    "delayed":        ["delayed"],
+    "notice":         ["notice"],
+    // Ex 7
+    "got, climbed, called": ["got, climbed, called", "got climbed called"],
+    "was raining, was getting, were doing": [
+      "was raining, was getting, were doing",
+      "was raining was getting were doing",
+      "raining, getting, doing",
+    ],
+    // Ex 8
+    "was driving":    ["was driving", "i was driving"],
+    "saw":            ["saw", "i saw"],
+    "stopped":        ["stopped", "i stopped"],
+    "broke":          ["broke"],
+    "was sleeping":   ["was sleeping", "i was sleeping"],
+    "didn't go off":  ["didn't go off", "did not go off", "didnt go off"],
+    "was going":      ["was going", "she was going"],
+    "searched":       ["searched", "they searched"],
+    "started":        ["started", "it started"],
+    "were walking":   ["were walking", "we were walking"],
+    "didn't stop":    ["didn't stop", "did not stop", "didnt stop", "it didn't stop"],
+    "wasn't looking": ["wasn't looking", "was not looking", "i wasn't looking", "i was not looking"],
+    "walked":         ["walked", "i walked"],
+    "was anyone watching": ["was anyone watching"],
+  };
+  return map[ans] || [ans];
+}
+
+// ── CHECK SINGLE INPUT ──
+function checkSingle(inp) {
+  const ans = normalize(inp.dataset.answer);
+  const val = normalize(inp.value);
+  inp.classList.remove('correct', 'incorrect');
+  if (!val) return false;
+  const hit = getAlts(ans).includes(val);
+  inp.classList.add(hit ? 'correct' : 'incorrect');
+  return hit;
+}
+
+// ── LIVE CLEAR ──
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.ans-input').forEach(inp => {
+    inp.addEventListener('blur', () => checkSingle(inp));
+    inp.addEventListener('input', () => inp.classList.remove('correct', 'incorrect'));
+  });
+});
+
+// ── CHECK FILL LIST ──
+function checkFillList(listId, scoreId) {
+  const container = document.getElementById(listId);
+  const inputs = container.querySelectorAll('.ans-input');
+  let correct = 0, answered = 0;
+  inputs.forEach(inp => {
+    if (normalize(inp.value)) { answered++; if (checkSingle(inp)) correct++; }
+  });
+  const el = document.getElementById(scoreId);
+  if (!el) return;
+  if (answered === 0) {
+    el.textContent = 'Fill in your answers first.';
+    el.style.color = '#999';
+  } else {
+    el.textContent = correct + ' / ' + inputs.length + ' correct';
+    el.style.color = correct === inputs.length ? '#2a9d2a' : '#888';
+  }
+}
+
+// ── CHECK SELECT (inline) ──
+function checkSelect(sel) {
+  sel.classList.remove('correct', 'incorrect');
+  if (!sel.value) return;
+  sel.classList.add(sel.value === sel.dataset.answer ? 'correct' : 'incorrect');
+}
+
+// ── EX 4 RADIO ──
+function selectOption(li, chosen, correct) {
+  // clear all
+  document.querySelectorAll('#ex4-options li').forEach(el => {
+    el.classList.remove('selected','correct-choice','wrong-choice');
+  });
+  li.classList.add('selected');
+  setTimeout(() => {
+    li.classList.remove('selected');
+    if (chosen === correct) {
+      li.classList.add('correct-choice');
+    } else {
+      li.classList.add('wrong-choice');
+      // also highlight correct
+      document.querySelectorAll('#ex4-options li').forEach(el => {
+        if (el.querySelector('.radio-key').textContent.trim() === correct) {
+          el.classList.add('correct-choice');
+        }
+      });
+    }
+  }, 300);
+}
+
+// ── COLLECT ANSWERS ──
+function collectAnswers() {
+  const lines = [];
+  lines.push('📘 Unit 3B — Sorry I\'m late');
+  lines.push('');
+
+  // Ex 1
+  lines.push('━━ Exercise 1 ━━');
+  const ex1labels = ['1. go off','2. connection','3. wallet','4. emergency','5. broke down','6. turning','7. delayed','8. notice'];
+  document.getElementById('ex1-list').querySelectorAll('.ans-input').forEach((inp,i) => {
+    lines.push(ex1labels[i].split('.')[0] + '. ' + (inp.value.trim() || '—'));
+  });
+  lines.push('');
+
+  // Ex 2 open
+  const ex2 = document.getElementById('ex2-notes');
+  if (ex2 && ex2.value.trim()) {
+    lines.push('━━ Exercise 2 (sentences) ━━');
+    lines.push(ex2.value.trim());
+    lines.push('');
+  }
+
+  // Ex 3 open
+  const ex3 = document.getElementById('ex3-notes');
+  if (ex3 && ex3.value.trim()) {
+    lines.push('━━ Exercise 3 (reasons) ━━');
+    lines.push(ex3.value.trim());
+    lines.push('');
+  }
+
+  // Ex 4 radio
+  lines.push('━━ Exercise 4 ━━');
+  let ex4ans = '—';
+  document.querySelectorAll('#ex4-options li').forEach(li => {
+    if (li.classList.contains('correct-choice') || li.classList.contains('wrong-choice') || li.classList.contains('selected')) {
+      ex4ans = li.querySelector('.radio-key').textContent.trim();
+    }
+  });
+  lines.push('Main purpose: ' + ex4ans);
+  lines.push('');
+
+  // Ex 5 blog selects
+  lines.push('━━ Exercise 5 (blog gaps) ━━');
+  ['blog1','blog2','blog3','blog4','blog5'].forEach((id,i) => {
+    const sel = document.getElementById(id);
+    lines.push((i+1) + '. ' + (sel ? sel.value || '—' : '—'));
+  });
+  lines.push('');
+
+  // Ex 6 open
+  const ex6 = document.getElementById('ex6-notes');
+  if (ex6 && ex6.value.trim()) {
+    lines.push('━━ Exercise 6 (excuses) ━━');
+    lines.push(ex6.value.trim());
+    lines.push('');
+  }
+
+  // Ex 8
+  lines.push('━━ Exercise 8 ━━');
+  const ex8labels = ['1a (drive)','1b (see)','1c (stop)','2a (break)','2b (sleep)','2c (not go off)','3a (go)','3b (search)','4a (start)','4b (walk)','4c (not stop)','5a (not look)','5b (walk)','5c (anyone watch)'];
+  document.getElementById('ex8-list').querySelectorAll('.ans-input').forEach((inp,i) => {
+    lines.push((ex8labels[i]||i+1) + ': ' + (inp.value.trim() || '—'));
+  });
+  lines.push('');
+
+  // Ex 9 open
+  const ex9 = document.getElementById('ex9-notes');
+  if (ex9 && ex9.value.trim()) {
+    lines.push('━━ Exercise 9 (sentences) ━━');
+    lines.push(ex9.value.trim());
+    lines.push('');
+  }
+
+  // Ex 10 open
+  const ex10 = document.getElementById('ex10-notes');
+  if (ex10 && ex10.value.trim()) {
+    lines.push('━━ Exercise 10 (story notes) ━━');
+    lines.push(ex10.value.trim());
+  }
+
+  document.getElementById('submit-textarea').value = lines.join('\n');
+  document.getElementById('submit-wrap').style.display = 'block';
+  document.getElementById('submit-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── COPY ──
+function copyAnswers() {
+  const ta = document.getElementById('submit-textarea');
+  const btn = document.getElementById('copy-btn');
+  const conf = document.getElementById('copy-confirm');
+  navigator.clipboard.writeText(ta.value).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    conf.textContent = 'Now send it in Telegram 📱';
+    setTimeout(() => {
+      btn.textContent = '📋 Copy';
+      btn.classList.remove('copied');
+      conf.textContent = '';
+    }, 3000);
+  }).catch(() => {
+    ta.select();
+    document.execCommand('copy');
+    conf.textContent = '✓ Copied!';
+    setTimeout(() => conf.textContent = '', 3000);
+  });
+}
+</script>
+</body>
+</html>
